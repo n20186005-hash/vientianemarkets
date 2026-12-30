@@ -4,6 +4,37 @@ import { Sun, Moon, MapPin, Clock, ShoppingBag, DollarSign, Navigation } from 'l
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const tour = {
+  "lo": {
+    "title": "ທົວຊິມອາຫານຍາມແລງຢູ່ວຽງຈັນ",
+    "intro": "ທ່ານສາມາດຍ່າງຊົມຕະຫຼາດເຊົ້າ ແລະ ຕະຫຼາດກາງຄືນແຄມຂອງເອງໄດ້ຟຣີ. ຖ້າຢາກລອງເສັ້ນທາງອື່ນ ທົວແບບເສຍຄ່ານີ້ມີລົດຮັບສົ່ງ ແລະ ຜູ້ນຳທ່ຽວພາສາອັງກິດ (3–4 ຊົ່ວໂມງ).",
+    "route": "ຮັບທີ່ໂຮງແຮມ 16:00 ໂມງ ແລ້ວໄປວຽງຈັນເຊັນເຕີ, ພະທາດຫຼວງ, ຕະຫຼາດທາດຫຼວງ ແລະ ຕະຫຼາດກາງຄືນສີຫອມ. ກັບປະມານ 20:00 ໂມງ. ຄ່າອາຫານ ແລະ ເຄື່ອງດື່ມຈ່າຍເອງ.",
+    "cta": "ເບິ່ງລາຄາທົວຢູ່ Klook",
+    "note": "ຖ້າທ່ານຈອງຜ່ານລິ້ງນີ້ ເວັບໄຊຂອງເຮົາອາດໄດ້ຮັບຄ່ານາຍໜ້າ."
+  },
+  "th": {
+    "title": "ทัวร์ชิมอาหารยามเย็นในเวียงจันทน์",
+    "intro": "เดินเที่ยวตลาดเช้าและตลาดกลางคืนริมโขงได้ฟรีด้วยตัวเอง หากอยากลองเส้นทางอื่น ทัวร์แบบมีค่าใช้จ่ายนี้ใช้เวลา 3–4 ชั่วโมง รวมรถรับส่งและไกด์ภาษาอังกฤษ",
+    "route": "รับที่โรงแรมเวลา 16:00 น. แวะเวียงจันทน์เซ็นเตอร์ พระธาตุหลวง ตลาดธาตุหลวง และตลาดกลางคืนสีหอม กลับประมาณ 20:00 น. รอบเย็นนี้ต้องจ่ายค่าอาหารและเครื่องดื่มเอง",
+    "cta": "ดูราคาทัวร์ที่ Klook",
+    "note": "หากจองผ่านลิงก์นี้ เว็บไซต์ของเราอาจได้รับค่าคอมมิชชัน"
+  },
+  "zh": {
+    "title": "万象傍晚美食导览",
+    "intro": "早市和湄公河畔夜市都可以免费自逛。想换条路线、跟着英文导游找小吃，可以考虑这趟含车辆接送的付费晚团，全程约 3–4 小时。",
+    "route": "16:00 从酒店出发，16:40 到万象中心，再到塔銮和塔銮市场各停约 30 分钟，最后留约 40 分钟逛西洪夜市（Sihom Night Market），约 20:00 返回。晚团餐饮自费。",
+    "cta": "在 Klook 查看晚团价格",
+    "note": "通过此链接预订，本站可能获得佣金。"
+  },
+  "en": {
+    "title": "An evening food tour in Vientiane",
+    "intro": "Talat Sao and the riverside night market are free to explore on your own. For a different route, this paid 3–4 hour tour includes transport and an English-speaking guide.",
+    "route": "Hotel pickup is at 16:00. After Vientiane Center at 16:40, spend about 30 minutes each at Pha That Luang and That Luang Market, then 40 minutes at Sihom Night Market. Expect to return around 20:00. Food and drinks cost extra on the evening tour.",
+    "cta": "Check tour prices on Klook",
+    "note": "We may earn a commission if you book through this link."
+  }
+}[lang];
+const tourUrl = 'https://affiliate.klook.com/redirect?aid=151311&aff_adid=1723692&k_site=https%3A%2F%2Fwww.klook.com%2Factivity%2F133683-vientiane-classic-food-tour%2F';
 ---
 
 <section id="market-core" class="py-24 bg-white">
@@ -71,6 +102,14 @@ const t = useTranslations(lang);
       </div>
     </div>
 
+    <aside class="mb-20 rounded-3xl border border-zinc-200 bg-zinc-50 p-5 sm:p-8" aria-labelledby="food-tour">
+      <h3 id="food-tour" class="text-2xl font-bold text-zinc-900">{tour.title}</h3>
+      <p class="mt-3 max-w-3xl text-zinc-700">{tour.intro}</p>
+      <p class="mt-2 max-w-3xl text-zinc-700">{tour.route}</p>
+      <a href={tourUrl} rel="sponsored" class="tour-link">{tour.cta}</a>
+      <p class="mt-3 text-sm text-zinc-700">{tour.note} <a class="underline" href={`/${lang}/privacy-policy/#klook`}>{t('footer.privacy')}</a></p>
+    </aside>
+
     {/* Comparison Table */}
     <div class="bg-white border border-zinc-200 rounded-3xl shadow-sm overflow-hidden">
       <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
@@ -112,3 +151,26 @@ const t = useTranslations(lang);
     </div>
   </div>
 </section>
+
+<style>
+  .tour-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 64px;
+    width: 100%;
+    margin-top: 1rem;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #1e3a8a;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 640px) { .tour-link { width: 320px; max-width: 100%; } }
+  .tour-link:hover { background: #172554; }
+  .tour-link:focus-visible { outline: 3px solid #1e3a8a; outline-offset: 4px; }
+</style>

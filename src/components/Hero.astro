@@ -36,12 +36,7 @@ const t = useTranslations(lang);
     </p>
 
     <div class="mb-12">
-      <WeatherWidget 
-        client:load 
-        tWeather={t('hero.weather')} 
-        tSunset={t('hero.sunset')} 
-        tBlueHour={t('hero.blueHour')} 
-      />
+      <WeatherWidget lang={lang} />
     </div>
 
     <a 

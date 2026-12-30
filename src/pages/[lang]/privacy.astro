@@ -12,15 +12,45 @@ export function getStaticPaths() {
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const details = legalDetails[lang].privacy;
+const partner = {
+  "lo": {
+    "updated": "ປັບປຸງຫຼ້າສຸດ 30 ທັນວາ 2026",
+    "title": "ລິ້ງແນະນຳ Klook",
+    "body": "ເມື່ອທ່ານກົດລິ້ງທົວ Klook ອາດໄດ້ຮັບລະຫັດຄູ່ຮ່ວມງານ, ລະຫັດການຄລິກ, ທີ່ຢູ່ IP ແລະ ຂໍ້ມູນບຣາວເຊີ. Klook ແລະ ຄູ່ຮ່ວມງານອາດໃຊ້ຄຸກກີຂອງບຸກຄົນທີສາມເພື່ອກວດວ່າການຈອງມາຈາກລິ້ງໃດ. ເຮົາອາດໄດ້ຮັບຄ່ານາຍໜ້າຈາກການຈອງ.",
+    "link": "ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ Klook"
+  },
+  "th": {
+    "updated": "ปรับปรุงล่าสุด 30 ธันวาคม 2569",
+    "title": "ลิงก์แนะนำทัวร์ของ Klook",
+    "body": "เมื่อคลิกลิงก์ทัวร์ Klook อาจได้รับรหัสพันธมิตร รหัสการคลิก ที่อยู่ IP และข้อมูลเบราว์เซอร์ของคุณ Klook และพันธมิตรอาจใช้คุกกี้ของบุคคลที่สามเพื่อตรวจสอบว่าการจองมาจากลิงก์ใด เราอาจได้รับค่าคอมมิชชันจากการจอง",
+    "link": "นโยบายความเป็นส่วนตัวของ Klook"
+  },
+  "en": {
+    "updated": "Last updated 30 December 2026",
+    "title": "Klook affiliate links",
+    "body": "When you follow a tour link, Klook may receive affiliate and click identifiers, your IP address and browser details. Klook and its partners may use third-party cookies to match bookings to referrals. We may earn a commission on those bookings.",
+    "link": "Klook privacy policy"
+  },
+  "zh": {
+    "updated": "更新于 2026 年 12 月 30 日",
+    "title": "Klook 推广链接",
+    "body": "点击导览推广链接后，Klook 可能收到合作伙伴标识、点击标识、IP 地址和浏览器信息。Klook 及其合作伙伴可能使用第三方 Cookie 确认预订来自哪个链接。本站可能因此获得佣金。",
+    "link": "Klook 隐私政策"
+  }
+}[lang];
 ---
 
 <Layout title={t('footer.privacyTitle') as string} description={t('footer.privacyTitle') as string}>
   <Header />
   <main class="max-w-4xl mx-auto px-4 py-16">
     <h1 class="text-3xl font-bold text-zinc-900 mb-2">{t('footer.privacyTitle')}</h1>
-    <p class="text-sm text-zinc-500 mb-10">{t('legal.privacyUpdated')}</p>
+    <p class="text-sm text-zinc-500 mb-10">{partner.updated}</p>
 
     <div class="space-y-8">{details.map(section => <section><h2 class="text-xl font-semibold text-zinc-900 mb-3">{section.title}</h2><p class="text-zinc-600 leading-relaxed">{section.body}</p></section>)}</div>
+    <section id="klook" class="mt-8 scroll-mt-24">
+      <h2 class="text-xl font-semibold text-zinc-900 mb-3">{partner.title}</h2>
+      <p class="text-zinc-600 leading-relaxed">{partner.body} <a class="text-mekong-blue underline" href="https://www.klook.com/en-US/policy/">{partner.link}</a></p>
+    </section>
   </main>
   <Footer />
 </Layout>
